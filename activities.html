@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Activities — Farm Teens Uganda</title>
+  <meta name="description" content="Our key agricultural activities and community outreach programs at Farm Teens Uganda." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand"><span class="logo">🌿</span>
+        <div style="display:flex;flex-direction:column">
+          <strong>Farm Teens Uganda</strong><small>Youth • Climate-smart agriculture</small>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="activities.html" aria-current="page">Activities</a>
+        <a href="partners.html">Partners</a>
+        <a href="blog.html">Blog</a>
+        <a href="get-involved.html">Get Involved</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html" class="btn-nav">Donate</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" style="padding-bottom:18px">
+      <div class="container hero-inner">
+        <div>
+          <h1 class="reveal">Our Activities</h1>
+          <p class="lead reveal">Farm Teens Uganda (FTU) trains youth across Uganda in practical, climate-smart agriculture — from crops to livestock and agribusiness innovation.</p>
+        </div>
+
+        <aside class="hero-visual reveal" aria-hidden="true">
+          <img src="images/activities-hero.jpg" alt="FTU activities">
+        </aside>
+      </div>
+
+      <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,60 C260,100 540,20 720,60 C900,100 1180,40 1440,80 L1440 0 L0 0 Z" fill="#ffffff"/>
+      </svg>
+    </section>
+
+    <!-- Activities Grid -->
+    <section class="container" style="margin-top:20px">
+      <h2 class="reveal">Core Agricultural Activities</h2>
+      <p class="lead reveal" style="max-width:700px">Our programs cover diverse sectors of agriculture to equip young people with specialized, profitable skills for sustainable livelihoods.</p>
+
+      <div class="grid-3" style="margin-top:20px">
+        <article class="card reveal">
+          <img class="blog-photo" src="images/rice-growing.jpg" alt="Rice Growing">
+          <h3 style="margin-top:12px">Rice Growing</h3>
+          <p style="color:var(--muted)">Empowering youth in paddy rice production using eco-friendly irrigation systems.</p>
+        </article>
+
+        <article class="card reveal">
+          <img class="blog-photo" src="images/vanilla-growing.jpg" alt="Vanilla Growing">
+          <h3 style="margin-top:12px">Vanilla Growing</h3>
+          <p style="color:var(--muted)">Training farmers in vanilla pollination, curing, and sustainable export practices.</p>
+        </article>
+
+        <article class="card reveal">
+          <img class="blog-photo" src="images/cocoa-growing.jpg" alt="Cocoa Growing">
+          <h3 style="margin-top:12px">Cocoa Growing</h3>
+          <p style="color:var(--muted)">Promoting organic cocoa cultivation and youth-led chocolate production ventures.</p>
+        </article>
+
+        <article class="card reveal">
+          <img class="blog-photo" src="images/poultry-farming.jpg" alt="Poultry Farming">
+          <h3 style="margin-top:12px">Poultry Farming</h3>
+          <p style="color:var(--muted)">Supporting poultry start-ups with modern housing, feed management, and marketing.</p>
+        </article>
+
+        <article class="card reveal">
+          <img class="blog-photo" src="images/goat-keeping.jpg" alt="Goat Keeping">
+          <h3 style="margin-top:12px">Goat Keeping</h3>
+          <p style="color:var(--muted)">Building income opportunities through improved breeding and pasture management.</p>
+        </article>
+
+        <article class="card reveal">
+          <img class="blog-photo" src="images/coffee-growing.jpg" alt="Coffee Growing">
+          <h3 style="margin-top:12px">Vegetable Farming</h3>
+          <p style="color:var(--muted)">Teaching greenhouse and drip irrigation techniques for fresh produce supply.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Outreach and Exhibitions -->
+    <section class="container" style="margin-top:40px">
+      <h2 class="reveal">Community Outreach & Exhibitions</h2>
+      <div class="grid-3" style="margin-top:20px">
+        <article class="card reveal">
+          <img class="blog-photo" src="images/youth-outreach.jpg" alt="Youth Outreach">
+          <h3 style="margin-top:12px">Youth Outreach</h3>
+          <p style="color:var(--muted)">Engaging rural youth in field demonstrations and agricultural mentorship programs.</p>
+        </article>
+
+        <article class="card reveal">
+          <img class="blog-photo" src="images/agri-exhibition.jpg" alt="Agriculture Exhibition">
+          <h3 style="margin-top:12px">Agriculture Exhibitions</h3>
+          <p style="color:var(--muted)">Showcasing innovations and youth enterprises at national agricultural trade fairs.</p>
+        </article>
+
+        <article class="card reveal">
+          <img class="blog-photo" src="images/community-training.jpg" alt="Community Training">
+          <h3 style="margin-top:12px">Community Training</h3>
+          <p style="color:var(--muted)">Delivering practical sessions in soil health, composting, and water efficiency.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Farm Teens Uganda • All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('nav-menu');
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      menu.style.display = expanded ? 'none' : 'flex';
+    });
+    function reveal(){ document.querySelectorAll('.reveal').forEach(el=>{ const r = el.getBoundingClientRect(); if(r.top < window.innerHeight - 70) el.classList.add('show'); }) }
+    window.addEventListener('scroll', reveal); window.addEventListener('load', reveal);
+  </script>
+</body>
+</html>

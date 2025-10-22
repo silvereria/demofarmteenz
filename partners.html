@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Partners — Farm Teens Uganda</title>
+  <meta name="description" content="Our partners and collaborators supporting youth agribusiness." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand"><span class="logo">🌿</span><div style="display:flex;flex-direction:column"><strong>Farm Teens Uganda</strong><small>Youth • Climate-smart agriculture</small></div></div>
+      <nav class="main-nav" id="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="activities.html">Activities</a>
+        <a href="partners.html" aria-current="page">Partners</a>
+        <a href="blog.html">Blog</a>
+        <a href="get-involved.html">Get Involved</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html" class="btn-nav">Donate</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:18px">
+      <div class="container hero-inner">
+        <div>
+          <h1 class="reveal">Partners & Supporters</h1>
+          <p class="lead reveal">We collaborate with government, NGOs, research institutions and donors to expand youth agriculture programs.</p>
+        </div>
+
+        <aside class="hero-visual reveal" aria-hidden="true">
+          <img src="images/partners-hero.jpg" alt="Partners">
+        </aside>
+      </div>
+
+      <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,50 C240,80 540,10 720,50 C900,90 1200,30 1440,70 L1440 0 L0 0 Z" fill="#ffffff"/></svg>
+    </section>
+
+    <section class="container" style="margin-top:18px">
+      <h2 class="reveal">Collaborations</h2>
+      <div class="grid-3" style="margin-top:14px">
+        <div class="card reveal"><h3>Local Government</h3><p>Partnering with district authorities to scale programs regionally.</p></div>
+        <div class="card reveal"><h3>NGOs & Donors</h3><p>Support for training, funding and outreach initiatives.</p></div>
+        <div class="card reveal"><h3>Academic Institutions</h3><p>Research and training partnerships with agricultural colleges.</p></div>
+      </div>
+
+      <div style="margin-top:30px" class="reveal">
+        <h3>Our Donors Include</h3>
+        <ul style="color:var(--muted);">
+          <li>International development partners</li>
+          <li>Private foundations</li>
+          <li>Corporate CSR programs</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Farm Teens Uganda • All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('nav-menu');
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      menu.style.display = expanded ? 'none' : 'flex';
+    });
+    function reveal(){ document.querySelectorAll('.reveal').forEach(el=>{ const r = el.getBoundingClientRect(); if(r.top < window.innerHeight - 70) el.classList.add('show'); }) }
+    window.addEventListener('scroll', reveal); window.addEventListener('load', reveal);
+  </script>
+</body>
+</html>

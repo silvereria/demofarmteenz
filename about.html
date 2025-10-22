@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — Farm Teens Uganda</title>
+  <meta name="description" content="About Farm Teens Uganda — mission, vision and team." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand"><span class="logo">🌿</span><div style="display:flex;flex-direction:column"><strong>Farm Teens Uganda</strong><small>Youth • Climate-smart agriculture</small></div></div>
+
+      <nav class="main-nav" id="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+         <a href="activities.html">Activities</a>
+        <a href="partners.html">Partners</a>
+        <a href="blog.html">Blog</a>
+        <a href="get-involved.html">Get Involved</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html" class="btn-nav">Donate</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:16px">
+      <div class="container hero-inner">
+        <div>
+          <h1 class="reveal">About Farm Teens Uganda</h1>
+          <p class="lead reveal">We empower teenagers and youth across Uganda to adopt climate-smart agriculture, start agribusinesses and access markets.</p>
+          <a class="btn btn-ghost reveal" href="get-involved.html">How to get involved</a>
+        </div>
+
+        <aside class="hero-visual reveal" aria-hidden="true">
+          <img src="images/about-hero.jpg" alt="Community training">
+        </aside>
+      </div>
+
+      <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,60 C240,10 540,100 720,60 C900,20 1200,80 1440,40 L1440 0 L0 0 Z" fill="#ffffff"/></svg>
+    </section>
+
+    <section class="container" style="margin-top:24px">
+      <div class="grid-3">
+        <div class="card reveal"><h3>Who we are</h3><p>FTU is a youth-centered organization providing practical training, entrepreneurship coaching and market access.</p></div>
+        <div class="card reveal"><h3>Mission</h3><p>To equip youth with skills and resources to build sustainable agribusinesses.</p></div>
+        <div class="card reveal"><h3>Vision</h3><p>A resilient generation of youth leading sustainable agricultural practices across Uganda.</p></div>
+      </div>
+
+      <div style="margin-top:28px">
+        <h2 class="reveal">Founding story & Leadership</h2>
+        <div class="team-grid" style="margin-top:14px">
+          <article class="team-card card reveal">
+            <img class="team-photo" src="images/team-semuju.jpg" alt="Semujju Brian">
+            <div class="team-meta"><h4>Semujju Brian</h4><div class="team-role">Founder & President</div><p style="color:var(--muted); margin-top:8px">Semujju leads strategy, partnerships and training design to scale youth agribusiness.</p></div>
+          </article>
+
+          <article class="team-card card reveal">
+            <img class="team-photo" src="images/team-placeholder.jpg" alt="Program lead">
+            <div class="team-meta"><h4>Name Surname</h4><div class="team-role">Program Lead</div><p style="color:var(--muted); margin-top:8px">Oversees training delivery and curriculum design.</p></div>
+          </article>
+
+          <article class="team-card card reveal">
+            <img class="team-photo" src="images/team-placeholder.jpg" alt="Partnerships">
+            <div class="team-meta"><h4>Name Surname</h4><div class="team-role">Partnerships</div><p style="color:var(--muted); margin-top:8px">Builds collaborations with universities, NGOs and government offices.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Farm Teens Uganda • All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('nav-menu');
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      menu.style.display = expanded ? 'none' : 'flex';
+    });
+    function reveal(){ document.querySelectorAll('.reveal').forEach(el=>{ const r = el.getBoundingClientRect(); if(r.top < window.innerHeight - 70) el.classList.add('show'); }) }
+    window.addEventListener('scroll', reveal); window.addEventListener('load', reveal);
+  </script>
+</body>
+</html>

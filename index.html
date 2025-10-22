@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Farm Teens Uganda — Home</title>
+  <meta name="description" content="Farm Teens Uganda empowers teenagers and youth through climate-smart agriculture training and agribusiness support." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand"><span class="logo">🌿</span><div style="display:flex;flex-direction:column"><strong>Farm Teens Uganda</strong><small>Youth • Climate-smart agriculture</small></div></div>
+
+      <nav class="main-nav" id="nav-menu">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="activities.html">Activities</a>
+        <a href="partners.html">Partners</a>
+        <a href="blog.html">Blog</a>
+        <a href="get-involved.html">Get Involved</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html" class="btn-nav">Donate</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <h1 class="reveal">Empowering Uganda’s youth with climate-smart agriculture</h1>
+          <p class="lead reveal">We train teenagers and young people with practical farming skills, business mentorship and market access — building resilient livelihoods and greener communities.</p>
+
+          <div class="reveal" style="display:flex;gap:12px;">
+            <a class="btn btn-primary" href="get-involved.html">Get Involved</a>
+            <a class="btn btn-ghost" href="about.html">Learn More</a>
+          </div>
+
+          <div style="margin-top:18px" class="reveal">
+            <div class="card" style="display:inline-flex; gap:16px; align-items:center;">
+              <div class="kpi"><div class="num">150+</div><div style="color:var(--muted);font-size:13px">Youth trained</div></div>
+              <div style="width:18px"></div>
+              <div class="kpi"><div class="num">32</div><div style="color:var(--muted);font-size:13px">Active partners</div></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-visual reveal" aria-hidden="true">
+          <!-- Hero visual uses hero-pattern.svg as background (soft farm-themed illustration) -->
+          <img src="images/hero.jpg" alt="Young farmers collaborating">
+        </aside>
+      </div>
+
+      <!-- SVG wave divider -->
+      <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,40 C260,120 540,0 720,40 C900,80 1180,20 1440,80 L1440 0 L0 0 Z" fill="#ffffff"/>
+      </svg>
+    </section>
+
+    <section class="container" style="margin-top:26px">
+      <div class="grid-3">
+        <div class="card reveal"><h3>Who we are</h3><p>Mobilizing youth for climate-smart agriculture with hands-on training and business support.</p></div>
+        <div class="card reveal"><h3>Our Programs</h3><p>Training, mentorship, market linkages and demo-farms for practical experience.</p></div>
+        <div class="card reveal"><h3>Impact</h3><p>Creating pathways to income, jobs and greener communities across Uganda.</p></div>
+      </div>
+    </section>
+
+    <section class="container" style="margin-top:36px">
+      <h2 class="reveal">Latest Updates</h2>
+      <div class="blog-grid" style="margin-top:14px">
+        <article class="card reveal">
+          <img class="blog-photo" src="images/blog-expo.jpg" alt="Expo"><h3 style="margin-top:12px">FTU Youth Shine at Pan-African Agriculture Congress</h3>
+          <p style="color:var(--muted)">Our teams showcased climate-smart practices and connected with market partners.</p>
+        </article>
+
+        <article class="card reveal">
+          <img class="blog-photo" src="images/blog-training.jpg" alt="Training"><h3 style="margin-top:12px">Hands-On Training in Climate-Smart Farming</h3>
+          <p style="color:var(--muted)">150+ young farmers completed training on soil health and water-saving irrigation.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Farm Teens Uganda • All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // small site script reused across pages
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('nav-menu');
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      menu.style.display = expanded ? 'none' : 'flex';
+    });
+
+    // reveal on scroll
+    function reveal(){ document.querySelectorAll('.reveal').forEach(el=>{
+        const r = el.getBoundingClientRect();
+        if(r.top < window.innerHeight - 60) el.classList.add('show');
+    }) }
+    window.addEventListener('scroll', reveal); window.addEventListener('load', reveal);
+  </script>
+</body>
+</html>
